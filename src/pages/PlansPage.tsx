@@ -4,6 +4,7 @@ import { api, type LimitKey, type Plan, type PlanInput } from '../api';
 import { useTitle } from '../router';
 import { useAdmin } from '../session';
 import { Alert, Badge, Button, Card, Confirm, Modal, PageHeader, TextField, Toggle, cx } from '../components/ui';
+import { Toast } from '../components/Toast';
 import { Loaded, fmtMoney, fmtNum, useLoad } from '../components/data';
 import { LIMITS, limitText } from '../components/usage';
 
@@ -29,9 +30,9 @@ export function PlansPage() {
         }
       />
       {notice ? (
-        <div className="mb-4">
-          <Alert tone={notice.tone}>{notice.text}</Alert>
-        </div>
+        <Toast tone={notice.tone} onDismiss={() => setNotice(null)}>
+          {notice.text}
+        </Toast>
       ) : null}
       <FreeMinutesCard />
       <Loaded state={state}>
@@ -212,9 +213,9 @@ function FreeMinutesCard() {
         ) : null}
       </div>
       {notice ? (
-        <div className="mt-3">
-          <Alert tone={notice.tone}>{notice.text}</Alert>
-        </div>
+        <Toast tone={notice.tone} onDismiss={() => setNotice(null)}>
+          {notice.text}
+        </Toast>
       ) : null}
       {confirming ? (
         <Confirm

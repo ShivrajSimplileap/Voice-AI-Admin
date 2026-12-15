@@ -3,7 +3,8 @@ import { Cpu, Wrench } from 'lucide-react';
 import { api, type AiModelSettings, type Maintenance } from '../api';
 import { useTitle } from '../router';
 import { useAdmin } from '../session';
-import { Alert, Badge, Button, Card, Confirm, PageHeader, TextField, fullTime } from '../components/ui';
+import { Badge, Button, Card, Confirm, PageHeader, TextField, fullTime } from '../components/ui';
+import { Toast } from '../components/Toast';
 import { Loaded, useLoad } from '../components/data';
 
 /** Phase 5: platform-wide settings. Super admins change them; everyone else can look. */
@@ -147,9 +148,9 @@ function ModelsCard({ s, onChanged }: { s: AiModelSettings; onChanged: () => Pro
         {s.hasApiKey ? 'Names are checked with Google when you save.' : 'No Gemini key is set, so names aren’t checked.'}
       </p>
       {notice ? (
-        <div className="mt-3">
-          <Alert tone={notice.tone}>{notice.text}</Alert>
-        </div>
+        <Toast tone={notice.tone} onDismiss={() => setNotice(null)}>
+          {notice.text}
+        </Toast>
       ) : null}
       <div className="mt-4 space-y-4">
         {rows.map((r) => (

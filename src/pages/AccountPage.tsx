@@ -2,7 +2,8 @@ import { useState, type FormEvent } from 'react';
 import { api, ROLE_LABEL } from '../api';
 import { useTitle } from '../router';
 import { useAdmin } from '../session';
-import { Alert, Badge, Button, Card, PageHeader, PasswordField, fullTime } from '../components/ui';
+import { Badge, Button, Card, PageHeader, PasswordField, fullTime } from '../components/ui';
+import { Toast } from '../components/Toast';
 import { roleTone } from '../components/Shell';
 
 export function AccountPage() {
@@ -61,7 +62,11 @@ export function AccountPage() {
           <h2 className="text-[15px] font-bold">Change password</h2>
           <p className="mt-1 text-sm text-muted">You stay signed in here; other browsers are signed out.</p>
           <form onSubmit={submit} className="mt-5 space-y-4">
-            {result ? <Alert tone={result.tone}>{result.text}</Alert> : null}
+            {result ? (
+        <Toast tone={result.tone} onDismiss={() => setResult(null)}>
+          {result.text}
+        </Toast>
+      ) : null}
             <PasswordField label="Current password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} required />
             <PasswordField
               label="New password"

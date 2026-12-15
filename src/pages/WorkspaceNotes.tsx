@@ -4,6 +4,7 @@ import { api, type OrgDetail, type OrgNote } from '../api';
 import { navigate } from '../router';
 import { useAdmin } from '../session';
 import { Alert, Badge, Button, Card, Confirm, Modal, TextField, fullTime, timeAgo } from '../components/ui';
+import { Toast } from '../components/Toast';
 import { Loaded, useLoad } from '../components/data';
 
 /** Phase 5: the platform team's private notes and tags on a workspace. */
@@ -213,9 +214,9 @@ export function WorkspaceData({ o }: { o: OrgDetail }) {
         uploaded files are listed, not included. Both actions are logged.
       </p>
       {notice ? (
-        <div className="mt-3">
-          <Alert tone={notice.tone}>{notice.text}</Alert>
-        </div>
+        <Toast tone={notice.tone} onDismiss={() => setNotice(null)}>
+          {notice.text}
+        </Toast>
       ) : null}
       <div className="mt-4 flex flex-wrap gap-2">
         <Button variant="soft" icon={<Download className="size-4" />} busy={busy} onClick={() => void exportData()}>

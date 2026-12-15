@@ -3,6 +3,7 @@ import { FileText } from 'lucide-react';
 import { api, type VerificationRow, type VerificationStage, type VerificationState } from '../api';
 import { useAdmin } from '../session';
 import { Alert, Badge, Button, Card, Modal, Toggle, timeAgo } from '../components/ui';
+import { Toast } from '../components/Toast';
 import { FilterBar, FilterSelect, Loaded, Pager, SearchBox, Table, useLoad, type Column } from '../components/data';
 
 /**
@@ -109,9 +110,9 @@ function Review({ orgId, v, onChanged }: { orgId: string; v: VerificationState; 
         completes Vobiz’s KYC. Numbers it already has keep working.
       </p>
       {notice ? (
-        <div className="mt-3">
-          <Alert tone={notice.tone}>{notice.text}</Alert>
-        </div>
+        <Toast tone={notice.tone} onDismiss={() => setNotice(null)}>
+          {notice.text}
+        </Toast>
       ) : null}
 
       {a ? (

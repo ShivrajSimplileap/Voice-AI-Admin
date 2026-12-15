@@ -4,6 +4,7 @@ import { api, type CallRow, type LiveCall } from '../api';
 import { Link, navigate, useTitle } from '../router';
 import { useAdmin } from '../session';
 import { Alert, Badge, Button, Card, Confirm, PageHeader, Spinner, cx, fullTime, timeAgo } from '../components/ui';
+import { Toast } from '../components/Toast';
 import {
   CallStatusBadge,
   FilterBar,
@@ -256,10 +257,10 @@ export function CallDetailPage({ id }: { id: string }) {
               }
             />
             {notice ? (
-              <div className="mb-4">
-                <Alert tone={notice.tone}>{notice.text}</Alert>
-              </div>
-            ) : null}
+        <Toast tone={notice.tone} onDismiss={() => setNotice(null)}>
+          {notice.text}
+        </Toast>
+      ) : null}
             <div className="grid gap-4 lg:grid-cols-[1fr_1.4fr]">
               <Card className="p-5">
                 <h3 className="mb-3 text-[15px] font-bold">Details</h3>

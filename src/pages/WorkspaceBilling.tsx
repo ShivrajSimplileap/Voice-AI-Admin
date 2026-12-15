@@ -4,6 +4,7 @@ import { api, type OrgBilling, type OrgPlan } from '../api';
 import { Link } from '../router';
 import { useAdmin } from '../session';
 import { Alert, Badge, Button, Card, Modal, TextField, fullTime } from '../components/ui';
+import { Toast } from '../components/Toast';
 import { Loaded, fmtMoney, useLoad } from '../components/data';
 import { SUB_STATUS } from '../components/usage';
 
@@ -81,9 +82,9 @@ function BillingView({ orgId, plan, b, reload }: { orgId: string; plan: OrgPlan;
       </div>
 
       {notice ? (
-        <div className="mt-3">
-          <Alert tone={notice.tone}>{notice.text}</Alert>
-        </div>
+        <Toast tone={notice.tone} onDismiss={() => setNotice(null)}>
+          {notice.text}
+        </Toast>
       ) : null}
       {!b.enabled ? (
         <p className="mt-3 text-[13px] text-muted">

@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { ArrowLeft, LogOut, MailCheck, ShieldOff, UserCheck, UserX } from 'lucide-react';
 import { api, type UserRow } from '../api';
 import { Link, navigate, useTitle } from '../router';
-import { Alert, Badge, Button, Card, Confirm, PageHeader, cx, fullTime, timeAgo } from '../components/ui';
+import { Badge, Button, Card, Confirm, PageHeader, cx, fullTime, timeAgo } from '../components/ui';
+import { Toast } from '../components/Toast';
 import { useAdmin } from '../session';
 import { StatTile } from '../components/charts';
 import { FilterBar, FilterSelect, Loaded, Pager, SearchBox, Table, fmtNum, useLoad, useQueryState, workspaceRole, type Column } from '../components/data';
@@ -196,9 +197,9 @@ function UserActions({ user, onChanged }: { user: { id: string; isActive: boolea
       <h3 className="text-[15px] font-bold">Account actions</h3>
       <p className="mt-1 text-sm text-muted">Each one is recorded in the activity log.</p>
       {notice ? (
-        <div className="mt-3">
-          <Alert tone={notice.tone}>{notice.text}</Alert>
-        </div>
+        <Toast tone={notice.tone} onDismiss={() => setNotice(null)}>
+          {notice.text}
+        </Toast>
       ) : null}
       <div className="mt-3 flex flex-wrap gap-2">
         {user.isActive ? (

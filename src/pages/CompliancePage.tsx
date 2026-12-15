@@ -4,6 +4,7 @@ import { api, type ComplianceRow, type PlatformDnd } from '../api';
 import { navigate, useTitle } from '../router';
 import { useAdmin } from '../session';
 import { Alert, Badge, Button, Card, Confirm, PageHeader, TextField, cx, timeAgo } from '../components/ui';
+import { Toast } from '../components/Toast';
 import { StatTile } from '../components/charts';
 import { VerificationQueue } from './WorkspaceVerification';
 import { FilterBar, FilterSelect, Loaded, Pager, SearchBox, Table, fmtNum, useLoad, useQueryState, type Column } from '../components/data';
@@ -197,7 +198,11 @@ function DndList({ q, page, set }: { q: string; page: string; set: (p: Partial<{
       <Alert tone="info">
         No workspace can call these numbers, whether or not its own compliance rules are on. Campaign contacts on the list are skipped, AI callbacks are marked missed, and calls placed by hand are refused.
       </Alert>
-      {notice ? <Alert tone={notice.tone}>{notice.text}</Alert> : null}
+      {notice ? (
+        <Toast tone={notice.tone} onDismiss={() => setNotice(null)}>
+          {notice.text}
+        </Toast>
+      ) : null}
       {canAct ? (
         <Card className="p-5">
           <h3 className="text-[15px] font-bold">Add numbers</h3>
