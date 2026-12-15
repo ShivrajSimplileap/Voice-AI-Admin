@@ -44,7 +44,7 @@ export function PlansPage() {
                 <Card className="p-8 text-center">
                   <p className="font-semibold">No plans yet</p>
                   <p className="mx-auto mt-1 max-w-md text-sm text-muted">
-                    A workspace without a plan can only call on free minutes (above). Create plans, offer them in the CRM, mark one as the default for new sign-ups, and assign plans to existing workspaces.
+                    New workspaces start with no plan and call on free minutes (above) until they choose one. Create plans, offer them in the CRM, mark one as recommended, and assign plans to existing workspaces.
                   </p>
                 </Card>
               ) : (
@@ -58,7 +58,7 @@ export function PlansPage() {
                             {p.isDefault ? (
                               <Badge tone="accent">
                                 <Star className="mr-1 inline size-3" />
-                                Default
+                                Recommended
                               </Badge>
                             ) : null}
                             {p.isPublic && !p.archived ? <Badge tone="good">In the CRM</Badge> : null}
@@ -137,7 +137,7 @@ export function PlansPage() {
             <p>
               {archiving.archived
                 ? 'It can be picked for workspaces again.'
-                : `It can’t be picked any more${archiving.isDefault ? ' and stops being the default, so new workspaces start with no plan' : ''}. The ${fmtNum(archiving.workspaces)} workspace${archiving.workspaces === 1 ? '' : 's'} on it keep it.`}
+                : `It can’t be picked any more${archiving.isDefault ? ' and stops being the recommended plan' : ''}. The ${fmtNum(archiving.workspaces)} workspace${archiving.workspaces === 1 ? '' : 's'} on it keep it.`}
             </p>
           }
           confirmLabel={archiving.archived ? 'Restore' : 'Archive'}
@@ -435,7 +435,7 @@ function PlanModal({ plan, currency, onClose, onSaved }: { plan: Plan | null; cu
           <Section title="Who gets it">
             <div className="grid gap-3 md:grid-cols-2">
               <Toggle label="Offer in the CRM" hint="Owners and admins can subscribe and pay through Razorpay themselves." checked={d.isPublic} onChange={(v) => setD({ ...d, isPublic: v })} />
-              <Toggle label="Default for new workspaces" hint="New sign-ups start on it (on trial if it has one). Only one plan can be the default." checked={d.isDefault} onChange={(v) => setD({ ...d, isDefault: v })} />
+              <Toggle label="Recommended plan" hint="Highlighted in the CRM’s plan picker. New workspaces start on free minutes, then choose a plan. Only one plan can be recommended." checked={d.isDefault} onChange={(v) => setD({ ...d, isDefault: v })} />
             </div>
           </Section>
         </div>
