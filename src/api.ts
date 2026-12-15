@@ -224,6 +224,12 @@ export const api = {
   setOrgPlan: (id: string, body: OrgPlanInput) => call<OrgPlan>('PUT', `/orgs/${id}/plan`, body),
 
   // Phase 5: extras.
+  agentTemplates: () => call<{ data: AgentTemplate[]; personas: { id: string; label: string }[] }>('GET', '/agent-templates'),
+  createAgentTemplate: (body: AgentTemplateInput) => call<AgentTemplate>('POST', '/agent-templates', body),
+  updateAgentTemplate: (id: string, body: Partial<AgentTemplateInput>) => call<AgentTemplate>('PATCH', `/agent-templates/${id}`, body),
+  duplicateAgentTemplate: (id: string) => call<AgentTemplate>('POST', `/agent-templates/${id}/duplicate`),
+  reorderAgentTemplates: (ids: string[]) => call<{ data: AgentTemplate[] }>('PUT', '/agent-templates/order', { ids }),
+  deleteAgentTemplate: (id: string) => call<{ ok: true }>('DELETE', `/agent-templates/${id}`),
   announcements: () => call<{ data: Announcement[] }>('GET', '/announcements'),
   createAnnouncement: (body: { message: string; tone: AnnouncementTone; orgIds: string[] | null; startsAt?: string; endsAt?: string | null }) =>
     call<Announcement>('POST', '/announcements', body),
@@ -311,6 +317,40 @@ export interface BillingOverview {
 // ---------------------------------------------------------------------------
 // Phase 5 types
 // ---------------------------------------------------------------------------
+/** Agent templates (the CRM's Agents → Templates). */
+export const TEMPLATE_ICONS = ['generic', 'recruit', 'qualify', 'onboard', 'cart', 'support', 'reminder', 'announce', 'frontdesk', 'survey', 'cod'] as const;
+export type TemplateIcon = (typeof TEMPLATE_ICONS)[number];
+
+export interface CanvasSection {
+  id: string;
+  title: string;
+  body: string;
+}
+
+export interface TemplateAgent {
+  name: string;
+  title: string;
+  persona: string;
+  introduction: string;
+  welcomeMessage: string;
+  canvas: CanvasSection[];
+}
+
+export interface AgentTemplate {
+  id: string;
+  label: string;
+  description: string;
+  icon: TemplateIcon;
+  sortOrder: number;
+  published: boolean;
+  agent: TemplateAgent;
+  updatedByName: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type AgentTemplateInput = Pick<AgentTemplate, 'label' | 'description' | 'icon' | 'published' | 'agent'>;
+
 export type AnnouncementTone = 'info' | 'warning' | 'critical';
 
 export interface Announcement {

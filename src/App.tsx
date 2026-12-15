@@ -15,6 +15,7 @@ import { PlansPage } from './pages/PlansPage';
 import { BillingPage } from './pages/BillingPage';
 import { CompliancePage } from './pages/CompliancePage';
 import { AnnouncementsPage } from './pages/AnnouncementsPage';
+import { TemplatesPage } from './pages/TemplatesPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { Link, match, Redirect, usePath } from './router';
 import { SessionProvider, useSession } from './session';
@@ -37,6 +38,7 @@ const SIGNED_IN_PAGES: Partial<Record<string, () => React.JSX.Element>> = {
   '/plans': PlansPage,
   '/billing': BillingPage,
   '/compliance': CompliancePage,
+  '/templates': TemplatesPage,
   '/announcements': AnnouncementsPage,
   '/settings': SettingsPage,
   '/health': HealthPage,

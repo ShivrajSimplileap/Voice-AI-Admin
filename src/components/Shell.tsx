@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Activity, Building2, CreditCard, History, Layers, LayoutGrid, LogOut, Megaphone, Menu, Phone, PhoneCall, Settings, ShieldCheck, UserCog, Users, UsersRound, Wallet, X } from 'lucide-react';
+import { Activity, Building2, CreditCard, History, Layers, LayoutGrid, LayoutTemplate, LogOut, Megaphone, Menu, Phone, PhoneCall, Settings, ShieldCheck, UserCog, Users, UsersRound, Wallet, X } from 'lucide-react';
 import { api, ROLE_LABEL, type AdminRole } from '../api';
 import { Link, usePath } from '../router';
 import { useInterval, useLoad } from './data';
@@ -24,6 +24,7 @@ export const NAV: NavItem[] = [
   { to: '/billing', label: 'Billing', icon: <CreditCard className="size-[18px]" />, roles: ALL },
   { to: '/plans', label: 'Plans', icon: <Layers className="size-[18px]" />, roles: ALL },
   { to: '/compliance', label: 'Compliance', icon: <ShieldCheck className="size-[18px]" />, roles: ALL },
+  { to: '/templates', label: 'Agent templates', icon: <LayoutTemplate className="size-[18px]" />, roles: ALL },
   { to: '/announcements', label: 'Announcements', icon: <Megaphone className="size-[18px]" />, roles: ALL },
   { to: '/health', label: 'System health', icon: <Activity className="size-[18px]" />, roles: ALL },
   { to: '/admins', label: 'Admin team', icon: <UsersRound className="size-[18px]" />, roles: ['super_admin'] },
