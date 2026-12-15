@@ -4,6 +4,7 @@ import { api, ROLE_LABEL, type Admin, type AdminRole, type Invite } from '../api
 import { useTitle } from '../router';
 import { useAdmin } from '../session';
 import { Alert, Badge, Button, Card, Confirm, Modal, PageHeader, Spinner, TextField, cx, fullTime, timeAgo } from '../components/ui';
+import { Toast } from '../components/Toast';
 import { roleTone } from '../components/Shell';
 
 const ROLE_HELP: Record<AdminRole, string> = {
@@ -37,11 +38,6 @@ export function AdminsPage() {
     }
   }, []);
   useEffect(() => void load(), [load]);
-  useEffect(() => {
-    if (!toast) return;
-    const t = setTimeout(() => setToast(null), 3500);
-    return () => clearTimeout(t);
-  }, [toast]);
 
   async function resend(invite: Invite) {
     try {
@@ -73,9 +69,9 @@ export function AdminsPage() {
         </div>
       ) : null}
       {toast ? (
-        <div className="mb-4">
-          <Alert tone="good">{toast}</Alert>
-        </div>
+        <Toast tone="good" onDismiss={() => setToast(null)}>
+          {toast}
+        </Toast>
       ) : null}
 
       {!team ? (

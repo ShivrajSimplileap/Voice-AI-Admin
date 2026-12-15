@@ -4,6 +4,7 @@ import { api, type Announcement, type AnnouncementTone } from '../api';
 import { useTitle } from '../router';
 import { useAdmin } from '../session';
 import { Alert, Badge, Button, Card, Confirm, Modal, PageHeader, SelectField, TextField, cx, fullTime } from '../components/ui';
+import { Toast } from '../components/Toast';
 import { Loaded, useLoad } from '../components/data';
 
 const TONES: { value: AnnouncementTone; label: string }[] = [
@@ -41,9 +42,9 @@ export function AnnouncementsPage() {
         }
       />
       {notice ? (
-        <div className="mb-4">
-          <Alert tone="good">{notice}</Alert>
-        </div>
+        <Toast tone="good" onDismiss={() => setNotice(null)}>
+          {notice}
+        </Toast>
       ) : null}
       <Loaded state={state}>
         {([{ data }, orgs]) => {

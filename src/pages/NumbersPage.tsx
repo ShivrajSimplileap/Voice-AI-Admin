@@ -4,6 +4,7 @@ import { api, type NumberProvider, type NumberSelling, type PhoneAccount, type P
 import { useTitle } from '../router';
 import { useAdmin } from '../session';
 import { Alert, Badge, Button, Card, Confirm, Modal, PageHeader, SelectField, TextField, Toggle } from '../components/ui';
+import { Toast } from '../components/Toast';
 import { FilterBar, FilterSelect, fmtMoney, Loaded, SearchBox, Table, useLoad, useQueryState, type Column } from '../components/data';
 
 /** The platform's phone numbers and which workspace each belongs to. */
@@ -95,9 +96,9 @@ export function NumbersPage() {
         }
       />
       {notice ? (
-        <div className="mb-4">
-          <Alert tone="good">{notice}</Alert>
-        </div>
+        <Toast tone="good" onDismiss={() => setNotice(null)}>
+          {notice}
+        </Toast>
       ) : null}
       <PhoneAccountCard />
       <SellingCard />
@@ -405,9 +406,9 @@ function SellingForm({
         monthly until they cancel (or stop paying, which releases the number). No plan is needed. Indian numbers can be bought once the Vobiz account has passed KYC.
       </p>
       {notice ? (
-        <div className="mt-3">
-          <Alert tone={notice.tone}>{notice.text}</Alert>
-        </div>
+        <Toast tone={notice.tone} onDismiss={() => setNotice(null)}>
+          {notice.text}
+        </Toast>
       ) : null}
       <fieldset disabled={!canEdit} className="mt-4 space-y-4">
         <Toggle label="Let workspaces buy numbers" checked={s.enabled} onChange={(v) => setS({ ...s, enabled: v })} />

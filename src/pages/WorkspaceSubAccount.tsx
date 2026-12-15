@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { api, type SubAccount } from '../api';
 import { useAdmin } from '../session';
 import { Alert, Badge, Button, Card, Confirm, Modal, SelectField, TextField, timeAgo } from '../components/ui';
+import { Toast } from '../components/Toast';
 import { Loaded, useLoad } from '../components/data';
 
 const BUSINESS_TYPES: [string, string][] = [
@@ -67,9 +68,9 @@ function View({ orgId, s, onChanged }: { orgId: string; s: SubAccount | null; on
         platform’s numbers given to this workspace move into it, and move back when taken away.
       </p>
       {notice ? (
-        <div className="mt-3">
-          <Alert tone={notice.tone}>{notice.text}</Alert>
-        </div>
+        <Toast tone={notice.tone} onDismiss={() => setNotice(null)}>
+          {notice.text}
+        </Toast>
       ) : null}
 
       {s ? (

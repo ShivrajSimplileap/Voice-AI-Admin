@@ -3,7 +3,8 @@ import { CalendarPlus, CheckCircle2 } from 'lucide-react';
 import { api, type LimitKey, type OrgPlan, type OrgPlanInput, type Plan, type PlanStatus } from '../api';
 import { Link } from '../router';
 import { useAdmin } from '../session';
-import { Alert, Badge, Button, Card, SelectField, TextField, fullTime } from '../components/ui';
+import { Badge, Button, Card, SelectField, TextField, fullTime } from '../components/ui';
+import { Toast } from '../components/Toast';
 import { Loaded, fmtMoney, fmtNum, fmtTokens, useLoad } from '../components/data';
 import { KIND_LABEL, LIMITS, Meter, limitText } from '../components/usage';
 import { WorkspaceBilling } from './WorkspaceBilling';
@@ -94,7 +95,11 @@ function PlanView({ orgId, p, plans, onChanged }: { orgId: string; p: OrgPlan; p
 
   return (
     <div className="space-y-4">
-      {notice ? <Alert tone={notice.tone}>{notice.text}</Alert> : null}
+      {notice ? (
+        <Toast tone={notice.tone} onDismiss={() => setNotice(null)}>
+          {notice.text}
+        </Toast>
+      ) : null}
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card className="p-5">

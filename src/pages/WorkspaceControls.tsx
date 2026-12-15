@@ -3,6 +3,7 @@ import { Ban, Crown, PauseCircle, PlayCircle } from 'lucide-react';
 import { api, type OrgDetail, type OrgFeatures } from '../api';
 import { useAdmin } from '../session';
 import { Alert, Button, Card, Confirm, Modal, SelectField, TextField, Toggle, fullTime } from '../components/ui';
+import { Toast } from '../components/Toast';
 import { workspaceRole } from '../components/data';
 
 const SWITCHES: { key: Exclude<keyof OrgFeatures, 'numberLimit'>; label: string; hint: string }[] = [
@@ -39,7 +40,11 @@ export function WorkspaceControls({ o, onChanged }: { o: OrgDetail; onChanged: (
 
   return (
     <div className="space-y-4">
-      {notice ? <Alert tone={notice.tone}>{notice.text}</Alert> : null}
+      {notice ? (
+        <Toast tone={notice.tone} onDismiss={() => setNotice(null)}>
+          {notice.text}
+        </Toast>
+      ) : null}
       {!canAct ? <Alert tone="info">Viewers can see these controls but not change them.</Alert> : null}
 
       <Card className="p-5">

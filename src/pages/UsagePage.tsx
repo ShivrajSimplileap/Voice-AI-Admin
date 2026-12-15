@@ -4,6 +4,7 @@ import { api, type Rates, type UsagePeriod, type UsageReport, type UsageWorkspac
 import { Link, navigate, useTitle } from '../router';
 import { useAdmin } from '../session';
 import { Alert, Badge, Button, Card, PageHeader, TextField, cx, timeAgo } from '../components/ui';
+import { Toast } from '../components/Toast';
 import { ColumnChart, StatTile } from '../components/charts';
 import { FilterBar, FilterSelect, Loaded, Table, fmtDay, fmtMoney, fmtNum, fmtTokens, useLoad, useQueryState, type Column } from '../components/data';
 import { KIND_LABEL, Meter, PROVIDER_LABEL } from '../components/usage';
@@ -318,7 +319,11 @@ function RatesForm({ initial, onSaved }: { initial: Rates & { isDefault: boolean
 
   return (
     <form onSubmit={submit} className="space-y-4">
-      {notice ? <Alert tone={notice.tone}>{notice.text}</Alert> : null}
+      {notice ? (
+        <Toast tone={notice.tone} onDismiss={() => setNotice(null)}>
+          {notice.text}
+        </Toast>
+      ) : null}
       {!canEdit ? <Alert tone="info">Only super admins can change rates.</Alert> : null}
       {isDefault ? (
         <Alert tone="info">

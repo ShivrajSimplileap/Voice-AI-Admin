@@ -4,6 +4,7 @@ import { api, type Health } from '../api';
 import { Link, useTitle } from '../router';
 import { useAdmin } from '../session';
 import { Alert, Badge, Button, Card, Confirm, Modal, PageHeader, TextField, cx, fullTime, timeAgo } from '../components/ui';
+import { Toast } from '../components/Toast';
 import { Loaded, fmtNum, useInterval, useLoad } from '../components/data';
 
 const STATUS = {
@@ -59,9 +60,9 @@ export function HealthPage() {
         }
       />
       {notice ? (
-        <div className="mb-4">
-          <Alert tone={notice.tone}>{notice.text}</Alert>
-        </div>
+        <Toast tone={notice.tone} onDismiss={() => setNotice(null)}>
+          {notice.text}
+        </Toast>
       ) : null}
       <DialingCard canSwitch={admin.role === 'super_admin'} onNotice={setNotice} />
       <Loaded state={state}>
